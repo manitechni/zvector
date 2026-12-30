@@ -105,8 +105,8 @@ pub fn Vector(N: usize, T: type) type {
             return @reduce(.Add, self_v * other_v);
         }
 
-        pub fn project(self: Self, other: Self) Self {
-            return .{ .v = other.mul(self.dot(other) / other.dot(other)) };
+        pub fn project(self: Self, onto: Self) Self {
+            return onto.mul(self.dot(onto) / onto.dot(onto));
         }
 
         pub fn magnitude(self: Self) T {
